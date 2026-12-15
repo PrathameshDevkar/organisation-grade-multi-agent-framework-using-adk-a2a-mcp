@@ -101,7 +101,7 @@ def get_project_status(
     print(
         f"[TOOL EXECUTION]"
         f"Agent={tool_context.agent_name}"
-        f"Invocation={tool_context.invocatio_id}"
+        f"Invocation={tool_context.invocation_id}"
     )
 
     return {

@@ -47,6 +47,12 @@ async def main():
             session_id = session.id,
             new_message = message
         ):
+            print("\nEvent Author:", event.author)
+
+            print("Final Response:", event.is_final_response())
+
+            if event.content:
+                print("===========Event Content:", event.content,"===========\n")
             if event.content and event.content.parts:
                 for part in event.content.parts:
                     if part.text:
