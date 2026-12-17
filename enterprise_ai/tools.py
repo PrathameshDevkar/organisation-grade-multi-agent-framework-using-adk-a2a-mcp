@@ -91,12 +91,13 @@ def get_project_status(
     project = PROJECTS.get(project_key)
 
     if not project:
-        return {
+        result =  {
             "status": "error",
             "message": f"Project {project_name} was not found."
         }
 
-    tool_context.state["lates_project_lookup"] = project_name
+        tool_context.state["temp:project_data"] = result
+        return result
 
     print(
         f"[TOOL EXECUTION]"
@@ -104,10 +105,14 @@ def get_project_status(
         f"Invocation={tool_context.invocation_id}"
     )
 
-    return {
+    result =  {
         "status":"success",
         "project": project
     }
+    tool_context.state["temp:project_data"] = result
+    print("[STATE]project saved:",result)
+
+    return result
 
 def calculate_project_budget(
         hours: int,
